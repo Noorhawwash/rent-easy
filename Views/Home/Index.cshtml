@@ -1,0 +1,33 @@
+@{ ViewData["Title"] = "Home"; }
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> A SIMPLER WAY TO RENT</span>
+        <h1>Find a place<br /><em>to feel at home.</em></h1>
+        <p>RentEasy brings properties, tenants, and rental requests together in one place. Your next chapter starts here.</p>
+        <div class="hero-actions">
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="btn btn-primary btn-lg" asp-controller="Properties" asp-action="Index">Explore properties <span aria-hidden="true">→</span></a>
+            }
+            else
+            {
+                <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Register">Get started <span aria-hidden="true">→</span></a>
+                <a class="btn btn-outline-primary btn-lg" asp-controller="Account" asp-action="Login">Log in</a>
+            }
+        </div>
+        <div class="hero-note"><span class="note-icon">✓</span> Thoughtful renting, made simple</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="art-sun"></div><div class="art-hill hill-one"></div><div class="art-hill hill-two"></div>
+        <div class="house"><div class="house-roof"></div><div class="house-body"><div class="window window-one"></div><div class="window window-two"></div><div class="house-door"></div></div></div>
+        <div class="art-caption"><span class="caption-icon">⌂</span><span><strong>A place of your own</strong><small>Find your next home</small></span></div>
+    </div>
+</section>
+<section class="features-section">
+    <div class="section-intro"><div><span class="section-kicker">A BETTER RENTAL EXPERIENCE</span><h2>Everything in one place.</h2></div><p>Simple tools for the people and properties that make a home.</p></div>
+    <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon">⌂</span><h3>Discover properties</h3><p>Explore the properties available on RentEasy and see their details.</p></article>
+        <article class="feature-card"><span class="feature-icon">◇</span><h3>Manage listings</h3><p>Keep property information organised and up to date.</p></article>
+        <article class="feature-card"><span class="feature-icon">↗</span><h3>Track requests</h3><p>Keep rental requests and their details together in one place.</p></article>
+    </div>
+</section>

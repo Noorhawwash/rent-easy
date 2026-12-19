@@ -67,6 +67,8 @@ public class RoleManagementController : Controller
         if (!await _userManager.IsInRoleAsync(user, IdentitySeed.LandlordRole))
         {
             var result = await _userManager.AddToRoleAsync(user, IdentitySeed.LandlordRole);
+            if (result.Succeeded)
+                await _userManager.UpdateSecurityStampAsync(user);
             TempData["StatusMessage"] = result.Succeeded
                 ? $"Granted Landlord role to {user.Email}."
                 : string.Join(" ", result.Errors.Select(e => e.Description));
@@ -93,6 +95,8 @@ public class RoleManagementController : Controller
         if (await _userManager.IsInRoleAsync(user, IdentitySeed.LandlordRole))
         {
             var result = await _userManager.RemoveFromRoleAsync(user, IdentitySeed.LandlordRole);
+            if (result.Succeeded)
+                await _userManager.UpdateSecurityStampAsync(user);
             TempData["StatusMessage"] = result.Succeeded
                 ? $"Revoked Landlord role from {user.Email}. Default Tenant role remains intact."
                 : string.Join(" ", result.Errors.Select(e => e.Description));

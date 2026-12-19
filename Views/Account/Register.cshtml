@@ -4,9 +4,10 @@
 }
 
 <div class="row justify-content-center">
-    <div class="col-md-5">
-        <h2 class="mb-3">@ViewData["Title"]</h2>
-        <p class="text-muted">Create a new RentEasy account. New users receive the default <strong>Tenant</strong> role.</p>
+    <div class="col-md-7 col-lg-5 auth-card">
+        <span class="section-kicker">JOIN RENTEASY</span>
+        <h2 class="mb-2 mt-2">Let’s get started.</h2>
+        <p class="text-muted">Create your account to start exploring RentEasy.</p>
 
         <form asp-action="Register" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>

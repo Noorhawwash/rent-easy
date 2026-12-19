@@ -33,6 +33,10 @@ namespace RentEasy
             .AddEntityFrameworkStores<DataContext>()
             .AddDefaultTokenProviders();
 
+            // Recheck the user security stamp on each request after role changes.
+            builder.Services.Configure<SecurityStampValidatorOptions>(options =>
+                options.ValidationInterval = TimeSpan.Zero);
+
             // Configure cookie authentication routes.
             builder.Services.ConfigureApplicationCookie(options =>
             {
@@ -54,8 +58,48 @@ namespace RentEasy
 
             var app = builder.Build();
 
-            // Seed roles (Admin, Landlord, Tenant) and demo Admin account from User Secrets.
-            await IdentitySeed.SeedAsync(app.Services, app.Configuration);
+            // Initialize Identity roles and the demonstration administrator.
+            using (var scope = app.Services.CreateScope())
+            {
+                var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+                var userManager = scope.ServiceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+                var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+                string[] roles = { IdentitySeed.AdminRole, IdentitySeed.LandlordRole, IdentitySeed.TenantRole };
+
+                foreach (var role in roles)
+                {
+                    if (!await roleManager.RoleExistsAsync(role))
+                    {
+                        var result = await roleManager.CreateAsync(new IdentityRole(role));
+                        if (!result.Succeeded)
+                            throw new InvalidOperationException(string.Join("; ", result.Errors.Select(e => e.Description)));
+                    }
+                }
+
+                var adminEmail = app.Configuration["SeedAdmin:Email"];
+                var adminPassword = app.Configuration["SeedAdmin:Password"];
+                if (string.IsNullOrWhiteSpace(adminEmail) || string.IsNullOrWhiteSpace(adminPassword))
+                {
+                    logger.LogWarning("Set SeedAdmin:Email and SeedAdmin:Password using User Secrets.");
+                }
+                else
+                {
+                    var admin = await userManager.FindByEmailAsync(adminEmail);
+                    if (admin == null)
+                    {
+                        admin = new ApplicationUser { UserName = adminEmail, Email = adminEmail, EmailConfirmed = true };
+                        var result = await userManager.CreateAsync(admin, adminPassword);
+                        if (!result.Succeeded)
+                            throw new InvalidOperationException(string.Join("; ", result.Errors.Select(e => e.Description)));
+                    }
+                    if (!await userManager.IsInRoleAsync(admin, IdentitySeed.AdminRole))
+                    {
+                        var result = await userManager.AddToRoleAsync(admin, IdentitySeed.AdminRole);
+                        if (!result.Succeeded)
+                            throw new InvalidOperationException(string.Join("; ", result.Errors.Select(e => e.Description)));
+                    }
+                }
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
@@ -65,6 +109,7 @@ namespace RentEasy
             }
 
             app.UseHttpsRedirection();
+            app.UseStaticFiles();
             app.UseRouting();
 
             app.UseAuthentication();
@@ -81,3 +126,4 @@ namespace RentEasy
         }
     }
 }
+

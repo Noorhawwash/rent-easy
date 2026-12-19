@@ -1,0 +1,11 @@
+@model RentEasy.Models.Tenant
+@{ ViewData["Title"] = "Details"; }
+<h1>Details Tenant</h1>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<dl class="row"><dt class="col-sm-3">@Html.DisplayNameFor(model => model.FullName)</dt><dd class="col-sm-9">@(Model.FullName)</dd>
+<dt class="col-sm-3">@Html.DisplayNameFor(model => model.Email)</dt><dd class="col-sm-9">@(Model.Email)</dd>
+<dt class="col-sm-3">@Html.DisplayNameFor(model => model.PhoneNumber)</dt><dd class="col-sm-9">@(Model.PhoneNumber)</dd></dl>
+@if (User.IsInRole("Admin") || User.IsInRole("Landlord")) { <a asp-action="Edit" asp-route-id="@Model.TenantId">Edit</a> <text> | </text> }
+<a asp-action="Index">Back to List</a>
+

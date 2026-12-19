@@ -1,0 +1,25 @@
+@model IEnumerable<RentEasy.Models.PropertyDetails>
+@{ ViewData["Title"] = "PropertyDetails"; }
+<h1>PropertyDetails</h1>
+@if (User.IsInRole("Admin") || User.IsInRole("Landlord"))
+{
+    <p><a asp-action="Create">Create New</a></p>
+}
+<table class="table">
+<thead><tr><th>@Html.DisplayNameFor(model => model.PropertyId)</th>
+<th>@Html.DisplayNameFor(model => model.Bedrooms)</th>
+<th>@Html.DisplayNameFor(model => model.Bathrooms)</th>
+<th>@Html.DisplayNameFor(model => model.AreaSqm)</th>
+<th>@Html.DisplayNameFor(model => model.IsFurnished)</th>
+<th>@Html.DisplayNameFor(model => model.Description)</th><th></th></tr></thead>
+<tbody>
+@foreach (var item in Model) {
+<tr><td>@(item.Property?.Title)</td>
+<td>@(item.Bedrooms)</td>
+<td>@(item.Bathrooms)</td>
+<td>@(item.AreaSqm)</td>
+<td>@(item.IsFurnished)</td>
+<td>@(item.Description)</td>
+<td><a asp-action="Details" asp-route-id="@item.PropertyDetailsId">Details</a> @if (User.IsInRole("Admin") || User.IsInRole("Landlord")) { <text> | </text><a asp-action="Edit" asp-route-id="@item.PropertyDetailsId">Edit</a><text> | </text><a asp-action="Delete" asp-route-id="@item.PropertyDetailsId">Delete</a> }</td></tr>
+}
+</tbody></table>

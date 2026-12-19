@@ -1,0 +1,14 @@
+@model RentEasy.Models.PropertyDetails
+@{ ViewData["Title"] = "Details"; }
+<h1>Details PropertyDetails</h1>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<dl class="row"><dt class="col-sm-3">@Html.DisplayNameFor(model => model.PropertyId)</dt><dd class="col-sm-9">@(Model.Property?.Title)</dd>
+<dt class="col-sm-3">@Html.DisplayNameFor(model => model.Bedrooms)</dt><dd class="col-sm-9">@(Model.Bedrooms)</dd>
+<dt class="col-sm-3">@Html.DisplayNameFor(model => model.Bathrooms)</dt><dd class="col-sm-9">@(Model.Bathrooms)</dd>
+<dt class="col-sm-3">@Html.DisplayNameFor(model => model.AreaSqm)</dt><dd class="col-sm-9">@(Model.AreaSqm)</dd>
+<dt class="col-sm-3">@Html.DisplayNameFor(model => model.IsFurnished)</dt><dd class="col-sm-9">@(Model.IsFurnished)</dd>
+<dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt><dd class="col-sm-9">@(Model.Description)</dd></dl>
+@if (User.IsInRole("Admin") || User.IsInRole("Landlord")) { <a asp-action="Edit" asp-route-id="@Model.PropertyDetailsId">Edit</a> <text> | </text> }
+<a asp-action="Index">Back to List</a>
+
