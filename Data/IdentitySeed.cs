@@ -37,6 +37,7 @@ public static class IdentitySeed
                 {
                     var errors = string.Join("; ", roleResult.Errors.Select(e => e.Description));
                     logger.LogError("Failed to create role '{RoleName}': {Errors}", roleName, errors);
+                                    throw new InvalidOperationException($"Failed to create role '{roleName}': {errors}");
                 }
             }
         }
