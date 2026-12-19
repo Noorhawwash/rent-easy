@@ -1,0 +1,63 @@
+@model IEnumerable<RentEasy.Models.ViewModels.UserRoleViewModel>
+@{
+    ViewData["Title"] = "Role Management";
+}
+
+<h2 class="mb-3">@ViewData["Title"]</h2>
+<p class="text-muted">Grant or revoke the <strong>Landlord</strong> role for registered users while keeping their default <strong>Tenant</strong> role.</p>
+
+@if (TempData["StatusMessage"] is string statusMessage)
+{
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+        @statusMessage
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Roles</th>
+            <th class="text-end">Landlord Role</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Email</td>
+                <td>
+                    @if (user.IsAdmin)
+                    {
+                        <span class="badge bg-danger me-1">Admin</span>
+                    }
+                    @if (user.IsLandlord)
+                    {
+                        <span class="badge bg-success me-1">Landlord</span>
+                    }
+                    @if (user.IsTenant)
+                    {
+                        <span class="badge bg-secondary me-1">Tenant</span>
+                    }
+                </td>
+                <td class="text-end">
+                    @if (user.IsLandlord)
+                    {
+                        <form asp-action="RevokeLandlord" method="post" class="d-inline">
+                            <input type="hidden" name="userId" value="@user.UserId" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Revoke Landlord</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-action="GrantLandlord" method="post" class="d-inline">
+                            <input type="hidden" name="userId" value="@user.UserId" />
+                            <button type="submit" class="btn btn-sm btn-outline-primary">Grant Landlord</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
