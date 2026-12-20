@@ -61,7 +61,12 @@ public class RoleManagementController : Controller
         if (!await _userManager.IsInRoleAsync(user, IdentitySeed.TenantRole) &&
             !await _userManager.IsInRoleAsync(user, IdentitySeed.AdminRole))
         {
-            await _userManager.AddToRoleAsync(user, IdentitySeed.TenantRole);
+            var tenantResult = await _userManager.AddToRoleAsync(user, IdentitySeed.TenantRole);
+            if (!tenantResult.Succeeded)
+            {
+                TempData["StatusMessage"] = string.Join(" ", tenantResult.Errors.Select(e => e.Description));
+                return RedirectToAction(nameof(Index));
+            }
         }
 
         if (!await _userManager.IsInRoleAsync(user, IdentitySeed.LandlordRole))
