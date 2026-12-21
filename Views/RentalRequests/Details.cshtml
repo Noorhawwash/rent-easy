@@ -1,0 +1,15 @@
+@model RentEasy.Models.RentalRequest
+@{ ViewData["Title"] = "Details"; }
+<h1>Details RentalRequest</h1>
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<dl class="row"><dt class="col-sm-3">@Html.DisplayNameFor(model => model.TenantId)</dt><dd class="col-sm-9">@(Model.Tenant?.FullName)</dd>
+<dt class="col-sm-3">@Html.DisplayNameFor(model => model.PropertyId)</dt><dd class="col-sm-9">@(Model.Property?.Title)</dd>
+<dt class="col-sm-3">@Html.DisplayNameFor(model => model.ProposedRent)</dt><dd class="col-sm-9">@(Model.ProposedRent)</dd>
+<dt class="col-sm-3">@Html.DisplayNameFor(model => model.DurationMonths)</dt><dd class="col-sm-9">@(Model.DurationMonths)</dd>
+<dt class="col-sm-3">@Html.DisplayNameFor(model => model.Status)</dt><dd class="col-sm-9">@(Model.Status)</dd>
+<dt class="col-sm-3">@Html.DisplayNameFor(model => model.RequestDate)</dt><dd class="col-sm-9">@(Model.RequestDate)</dd>
+<dt class="col-sm-3">@Html.DisplayNameFor(model => model.Message)</dt><dd class="col-sm-9">@(Model.Message)</dd></dl>
+@if (User.IsInRole("Admin") || User.IsInRole("Landlord")) { <a asp-action="Edit" asp-route-id="@Model.RentalRequestId">Edit</a> <text> | </text> }
+<a asp-action="Index">Back to List</a>
+

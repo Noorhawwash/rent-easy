@@ -1,0 +1,27 @@
+@model IEnumerable<RentEasy.Models.RentalRequest>
+@{ ViewData["Title"] = "RentalRequests"; }
+<h1>RentalRequests</h1>
+@if (User.IsInRole("Admin") || User.IsInRole("Landlord"))
+{
+    <p><a asp-action="Create">Create New</a></p>
+}
+<table class="table">
+<thead><tr><th>@Html.DisplayNameFor(model => model.TenantId)</th>
+<th>@Html.DisplayNameFor(model => model.PropertyId)</th>
+<th>@Html.DisplayNameFor(model => model.ProposedRent)</th>
+<th>@Html.DisplayNameFor(model => model.DurationMonths)</th>
+<th>@Html.DisplayNameFor(model => model.Status)</th>
+<th>@Html.DisplayNameFor(model => model.RequestDate)</th>
+<th>@Html.DisplayNameFor(model => model.Message)</th><th></th></tr></thead>
+<tbody>
+@foreach (var item in Model) {
+<tr><td>@(item.Tenant?.FullName)</td>
+<td>@(item.Property?.Title)</td>
+<td>@(item.ProposedRent)</td>
+<td>@(item.DurationMonths)</td>
+<td>@(item.Status)</td>
+<td>@(item.RequestDate)</td>
+<td>@(item.Message)</td>
+<td><a asp-action="Details" asp-route-id="@item.RentalRequestId">Details</a> @if (User.IsInRole("Admin") || User.IsInRole("Landlord")) { <text> | </text><a asp-action="Edit" asp-route-id="@item.RentalRequestId">Edit</a><text> | </text><a asp-action="Delete" asp-route-id="@item.RentalRequestId">Delete</a> }</td></tr>
+}
+</tbody></table>

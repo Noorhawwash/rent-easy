@@ -10,13 +10,16 @@ public class AccountController : Controller
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
+    private readonly DataContext _context;
 
     public AccountController(
         UserManager<ApplicationUser> userManager,
-        SignInManager<ApplicationUser> signInManager)
+        SignInManager<ApplicationUser> signInManager,
+        DataContext context)
     {
         _userManager = userManager;
         _signInManager = signInManager;
+        _context = context;
     }
 
     [AllowAnonymous]
@@ -42,12 +45,23 @@ public class AccountController : Controller
             Email = model.Email
         };
 
+        await using var transaction = await _context.Database.BeginTransactionAsync();
         var result = await _userManager.CreateAsync(user, model.Password);
         if (result.Succeeded)
         {
             // Automatically assign the default read-only role to every new user.
-            await _userManager.AddToRoleAsync(user, IdentitySeed.TenantRole);
+            var roleResult = await _userManager.AddToRoleAsync(user, IdentitySeed.TenantRole);
+            if (!roleResult.Succeeded)
+            {
+                await transaction.RollbackAsync();
+                foreach (var error in roleResult.Errors)
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                }
+                return View(model);
+            }
 
+            await transaction.CommitAsync();
             await _signInManager.SignInAsync(user, isPersistent: false);
             return RedirectToAction("Index", "Home");
         }
